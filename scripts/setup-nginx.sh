@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup-nginx.sh — install rayakala-landing as a SECOND nginx site (80 -> 127.0.0.1:5001).
+# setup-nginx.sh — install rayakala-landing as a SECOND nginx site (80 -> 127.0.0.1:5002).
 # Idempotent. Keeps the existing monthly-logs site. Run as root:
 #   bash setup-nginx.sh
 set -euo pipefail
@@ -35,7 +35,7 @@ for HOST in rayakala.ink rayakala.id; do
       break
     fi
     if [ "$i" -eq 10 ]; then
-      echo "Healthcheck FAILED for $HOST — app may not be running yet (deploy first), see: journalctl -u rayakala-landing; nginx -T" >&2
+      echo "Healthcheck FAILED for $HOST — app may not be running yet (deploy first), see: journalctl -u landing; nginx -T" >&2
       exit 1
     fi
     sleep 2

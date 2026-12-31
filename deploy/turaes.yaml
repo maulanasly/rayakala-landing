@@ -1,0 +1,15 @@
+# rayakala.id and rayakala.ink in turaes, as the app landing on tencent-2.
+# Not named rayakala-landing: the service from before turaes has that name.
+name: landing
+description: rayakala.id and rayakala.ink
+server: tencent-2
+# Never read: the app follows the build store. turaes requires a path.
+binary: /var/lib/turaes/bin/landing
+port: 5002
+health:
+  path: /health
+resources:
+  memory_mb: 64
+# No domain: nginx on the server has the addresses and certificate.
+env:
+  RUST_LOG: info
