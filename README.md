@@ -19,16 +19,16 @@ Open http://localhost:5001. `GET /health` → `{"status":"ok"}`.
 src/          Axum routes (health + embedded static with cache headers)
 static/       index.html, css/site.css, js/site.js, favicon.svg, robots.txt
 tests/        health + static serving tests
-deploy/       systemd unit + nginx site (apex+www -> 127.0.0.1:5001)
-scripts/      bootstrap / nginx / TLS / install / rollback
+deploy/       turaes app + nginx site (apex+www -> 127.0.0.1:5002)
+scripts/      nginx / TLS
 docs/         DEPLOY.md
 ```
 
 ## Editing copy
 
 All page copy lives in `static/index.html`. Contact email is
-`support@rayakala.id`; live tools are `https://kas.rayakala.id/` and
-`https://hitung.rayakala.id/`.
+`support@rayakala.id`; live tools are `https://kas.rayakala.id/`,
+`https://hitung.rayakala.id/` and `https://pantura.rayakala.ink/`.
 
 ## Development
 

@@ -31,6 +31,13 @@ async fn root_serves_html() {
     let html = String::from_utf8(body.to_vec()).unwrap();
     assert!(html.contains("Rayakala"), "missing brand");
     assert!(html.contains("/css/site.css"), "missing css link");
+    for tool in [
+        "kas.rayakala.id",
+        "hitung.rayakala.id",
+        "pantura.rayakala.ink",
+    ] {
+        assert!(html.contains(&format!("https://{tool}")), "missing {tool}");
+    }
 }
 
 #[tokio::test]

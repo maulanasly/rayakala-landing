@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Eight free Beruang calculators for Indonesian money decisions, plus Monthly Logs, a spending ledger for approved GitHub accounts.">
+    <meta name="description" content="Pantura plans outdoor routes in Indonesia, Beruang has eight free money calculators, and Monthly Logs is a spending ledger for approved GitHub accounts.">
     <meta name="theme-color" content="#1a3c34">
-    <meta property="og:title" content="Rayakala — tools for clearer money decisions">
-    <meta property="og:description" content="Eight free calculators for Indonesian money decisions; Monthly Logs is a spending ledger for approved GitHub accounts.">
+    <meta property="og:title" content="Rayakala: tools for money decisions and outdoor routes">
+    <meta property="og:description" content="Pantura plans outdoor routes in Indonesia, Beruang has eight free money calculators, and Monthly Logs is a spending ledger for approved GitHub accounts.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rayakala.id/">
     <meta property="og:image" content="https://rayakala.id/og.png">
@@ -14,9 +14,10 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://rayakala.id/og.png">
-    <title>Rayakala — tools for clearer money decisions</title>
+    <title>Rayakala: tools for money decisions and outdoor routes</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="stylesheet" href="/css/site.css">
+    <!-- Browsers keep site.css for a year: raise v whenever it changes. -->
+    <link rel="stylesheet" href="/css/site.css?v=2">
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -39,25 +40,27 @@
 
     <main id="main">
         <section class="hero wrap" id="top">
-            <p class="pill"><span class="pill__dot" aria-hidden="true">●</span> monthly ledger + 8 free calculators</p>
-            <h1>Clearer numbers for everyday money decisions.</h1>
-            <p class="lede">Track monthly spending with Monthly Logs or use Beruang&rsquo;s eight calculators to compare investments, vehicle costs, housing, debt and retirement.</p>
-            <p class="hero__note">Beruang needs no account. Portfolio notes are saved in your browser; calculation inputs are sent to the server when you calculate. Monthly Logs is limited to approved GitHub accounts.</p>
+            <p class="pill"><span class="pill__dot" aria-hidden="true">●</span> monthly ledger + 8 free calculators + route planner</p>
+            <h1>Tools for money decisions and outdoor routes.</h1>
+            <p class="lede">Track monthly spending with Monthly Logs or use Beruang&rsquo;s eight calculators to compare investments, vehicle costs, housing, debt and retirement. Heading outside? Plan the way with Pantura.</p>
+            <p class="hero__note">Beruang needs no account, and neither does planning a route in Pantura. Beruang&rsquo;s portfolio notes are saved in your browser; calculation inputs are sent to the server when you calculate. Monthly Logs is limited to approved GitHub accounts.</p>
             <div class="hero__actions">
                 <a class="btn" href="https://hitung.rayakala.id" rel="noopener">Explore Beruang calculators →</a>
+                <a class="btn btn--ghost" href="https://pantura.rayakala.ink" rel="noopener">Plan a route in Pantura →</a>
                 <a class="btn btn--ghost" href="https://kas.rayakala.id" rel="noopener">Sign in to Monthly Logs →</a>
             </div>
         </section>
 
         <section class="wrap section" id="about">
             <p class="smallcaps">About</p>
-            <h2>Built from everyday money questions.</h2>
+            <h2>Built from everyday questions.</h2>
             <p>I got tired of not knowing where my money went each month, and of return figures that ignore when money was invested. Monthly Logs tracks actual spending by category; Beruang calculates XIRR, an annualized return that accounts for when money goes in and out.</p>
-            <p>Both tools are designed around Indonesian money workflows: Monthly Logs uses Indonesian ledger labels, and Beruang includes IDX stock quotes.</p>
+            <p>Pantura answers a different one: which way to go. Pick two points and it finds a route that suits how you travel, with the distance, the climbing and a time estimate.</p>
+            <p>All three are designed around Indonesia: Pantura plans routes there, Monthly Logs uses Indonesian ledger labels, and Beruang includes IDX stock quotes.</p>
             <ul class="chips" aria-label="Principles">
                 <li>light &amp; fast</li>
                 <li>clear data handling</li>
-                <li>no account for Beruang</li>
+                <li>no account to calculate or plan</li>
             </ul>
         </section>
 
@@ -88,6 +91,13 @@
                     <p class="card__meta">No account required. Portfolio notes are saved in your browser; calculation inputs are sent to the server when you calculate. IDX quotes may be delayed.</p>
                     <p class="card__action"><a class="btn btn--small" href="https://hitung.rayakala.id" rel="noopener">Explore all 8 calculators →</a></p>
                 </article>
+                <article class="card card--wide">
+                    <p class="card__eyebrow">Outdoor route planner</p>
+                    <h3>Pantura</h3>
+                    <p>Plan cycling, motorcycle, walking, hiking and trail running routes anywhere in Indonesia, then export them as GPX for your GPS device or navigation app.</p>
+                    <p class="card__meta">No account needed to plan and export. Saving routes and sending them to a Garmin Forerunner 165 need an account, by invitation for now.</p>
+                    <p class="card__action"><a class="btn btn--small" href="https://pantura.rayakala.ink" rel="noopener">Plan a route →</a></p>
+                </article>
             </div>
         </section>
 
@@ -95,7 +105,7 @@
             <p class="smallcaps">Now</p>
             <h2>What I&rsquo;m up to.</h2>
             <ul class="now-list">
-                <li><span>Building</span> — keeping Monthly Logs and Beruang running for daily use. October 2026.</li>
+                <li><span>Building</span> — keeping Monthly Logs, Beruang and Pantura running for daily use. January 2027.</li>
                 <li><span>Learning</span> — return math done right: XIRR vs time-weighted return, dividend-adjusted prices.</li>
             </ul>
             <p class="muted colophon">Colophon: this page is a single Axum binary (~2 MB) serving embedded HTML/CSS/vanilla JS. No tracker, no framework. Total transfer &lt; 50 KB.</p>
@@ -108,6 +118,7 @@
                 <li><a href="https://github.com/maulanasly" rel="noopener">GitHub →</a></li>
                 <li><a href="https://hitung.rayakala.id" rel="noopener">Beruang calculators →</a></li>
                 <li><a href="https://kas.rayakala.id" rel="noopener">Monthly Logs →</a></li>
+                <li><a href="https://pantura.rayakala.ink" rel="noopener">Pantura route planner →</a></li>
                 <li><a href="mailto:support@rayakala.id">Email →</a></li>
             </ul>
         </section>

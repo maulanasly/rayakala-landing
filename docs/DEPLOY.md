@@ -1,80 +1,42 @@
-# Deploy — GitHub builds, VPS runs (systemd)
+# Running the landing page
 
-Flow: `push to main` → Actions builds `target/release/rayakala-landing` on
-`ubuntu-24.04` → SCP to `43.173.12.145` as `deploy` → `install-release.sh`
-installs, restarts `rayakala-landing.service`, healthchecks `:5001`.
+Server: `43.173.12.145` (`tencent-2`), shared with beruang, pantura and others.
+Sites: `rayakala.id`, `rayakala.ink` and `www` of both, through nginx to
+`127.0.0.1:5002`. [turaes](https://github.com/maulanasly/turaes) runs it as the app
+`landing`; its control plane is on the Pi. No database.
 
-Co-exists with `monthly-logs` (`money.rayakala.ink` → `:5000`). This app uses
-`:5001` and serves `rayakala.ink` + `www.rayakala.ink` + `rayakala.id` +
-`www.rayakala.id` (same binary, same nginx site). No DB.
-
-## One-time setup
-
-### 1. Create the public repo + push
-
-```bash
-cd apps/rayakala-landing
-gh repo create maulanasly/rayakala-landing --public --source=. --remote=origin --push
-git branch -M main
-git push -u origin main
-```
-
-### 2. Generate a deploy key (local, never commit)
-
-```bash
-ssh-keygen -t ed25519 -f /tmp/github-deploy-rayakala -N "" -C "github-deploy rayakala-landing"
-cat /tmp/github-deploy-rayakala.pub   # -> authorize for deploy user (already exists from monthly-logs)
-```
-
-If the `deploy` user already exists (it does — monthly-logs bootstrap), just
-append the new pubkey to `/home/deploy/.ssh/authorized_keys` instead of
-re-running full bootstrap. Otherwise run full landing bootstrap as root:
-
-```bash
-scp scripts/bootstrap-landing.sh deploy/rayakala-landing.service deploy/nginx-rayakala-landing.conf scripts/setup-nginx.sh root@43.173.12.145:/tmp/
-ssh root@43.173.12.145 "bash /tmp/bootstrap-landing.sh"
-```
-
-This creates `rayakala-landing` runtime user, `/var/lib/rayakala-landing`,
-sudoers (`/etc/sudoers.d/deploy-rayakala-landing`), systemd unit, and the
-second nginx site (`:80` for apex+www → `127.0.0.1:5001`). Keeps money site.
-
-### 3. GitHub secrets (repo → Settings → Secrets → Actions)
-
-| Secret | Value |
+| What | How |
 |---|---|
-| `DEPLOY_HOST` | `43.173.12.145` |
-| `DEPLOY_USER` | `deploy` |
-| `DEPLOY_KEY` | contents of `/tmp/github-deploy-rayakala` (private) |
-| `DEPLOY_PORT` | `22` |
-| `KNOWN_HOSTS` | output of `ssh-keyscan -p 22 43.173.12.145` |
+| Ship | merge to `main`; it is live a few minutes later |
+| Last build | on the Pi: `turaes app follow landing` |
+| Undo a deploy | **Roll back** in the turaes dashboard, or on the Pi: `turaes app rollback landing` |
+| Changed `deploy/turaes.yaml` | on the Pi: `turaes apply -f turaes.yaml`, then `turaes app deploy landing` |
+| Logs | on the server: `journalctl -u landing -f` |
 
-```bash
-gh secret set DEPLOY_HOST -b "43.173.12.145" -R maulanasly/rayakala-landing
-gh secret set DEPLOY_USER -b "deploy" -R maulanasly/rayakala-landing
-gh secret set DEPLOY_KEY < /tmp/github-deploy-rayakala -R maulanasly/rayakala-landing
-gh secret set DEPLOY_PORT -b "22" -R maulanasly/rayakala-landing
-ssh-keyscan -p 22 43.173.12.145 | gh secret set KNOWN_HOSTS -R maulanasly/rayakala-landing
-shred -u /tmp/github-deploy-rayakala
-```
+`.github/workflows/deploy.yml` uploads the build to `builds.rayakala.ink`, and turaes
+fetches it. GitHub stores no key for this. If a build does not answer `/health`,
+turaes goes back to the one before. Changes to only the docs are not deployed.
 
-### 4. First deploy
+On the Pi, load turaes' settings first, as root: `set -a; . /etc/turaes/turaes.env`.
 
-`git push` to `main` (CD runs automatically).
+## Create the app
 
-Verify:
+1. On the server, add `landing=maulanasly/rayakala-landing@main:deploy.yml` to
+   `TURAES_BUILDS_SOURCES` in `/etc/turaes/builds.env`, then
+   `systemctl restart turaes-builds`.
+2. Copy `deploy/turaes.yaml` to the Pi and run there:
 
-```bash
-curl -f http://43.173.12.145/health -H "Host: rayakala.ink"   # via nginx (.ink)
-curl -f http://43.173.12.145/health -H "Host: rayakala.id"    # via nginx (.id)
-curl -f http://43.173.12.145:5001/health                      # direct (until closed)
-ssh deploy@43.173.12.145 "sudo systemctl status rayakala-landing --no-pager"
-```
+   ```bash
+   turaes apply -f turaes.yaml
+   turaes app follow landing --url https://builds.rayakala.ink --token-file <read token>
+   ```
+
+   The build store has one read token for all apps.
 
 ## nginx (second site)
 
 `deploy/nginx-rayakala-landing.conf` → `/etc/nginx/...` proxies `:80` for
-`rayakala.ink + www + rayakala.id + www` to `127.0.0.1:5001`. Refresh with:
+`rayakala.ink + www + rayakala.id + www` to `127.0.0.1:5002`. Refresh with:
 
 ```bash
 scp scripts/setup-nginx.sh deploy/nginx-rayakala-landing.conf root@43.173.12.145:/tmp/
@@ -87,10 +49,10 @@ DNS (all `A` → `43.173.12.145`):
 
 | Host | Status |
 |---|---|
-| `www.rayakala.ink` | ✅ already |
-| `rayakala.ink` (`@`) | add if missing |
-| `rayakala.id` (`@`) | **new — add** |
-| `www.rayakala.id` | **new — add** |
+| `rayakala.ink` (`@`) | ✅ |
+| `www.rayakala.ink` | ✅ through the `*` record |
+| `rayakala.id` (`@`) | ✅ |
+| `www.rayakala.id` | ✅ |
 
 Page content is canonical on `.id` (`og:url`, `robots.txt` sitemap, footer);
 `.ink` serves the identical binary as an alias. Outbound tool links point at
@@ -117,27 +79,3 @@ curl -f https://www.rayakala.id/health
 curl -I http://rayakala.ink/   # expect 301 → https
 curl -I http://rayakala.id/    # expect 301 → https
 ```
-
-Then keep `:5001` on localhost only behind nginx. `money.rayakala.ink` untouched.
-
-## Rollback
-
-```bash
-sudo bash /opt/rayakala-landing/scripts/rollback.sh
-```
-
-Restores `/usr/local/bin/rayakala-landing.prev`, restarts + healthchecks.
-
-## Files
-
-| Path | Purpose |
-|---|---|
-| `.github/workflows/deploy.yml` | build (ubuntu-24.04) + SCP + remote install |
-| `.github/workflows/ci.yml` | fmt + clippy + test + build |
-| `scripts/install-release.sh` | install → restart → healthcheck (no DB) |
-| `scripts/rollback.sh` | restore `.prev` binary |
-| `scripts/bootstrap-landing.sh` | one-time VPS setup (root) |
-| `scripts/setup-nginx.sh` | install second nginx site (root) |
-| `scripts/setup-tls.sh` | Let's Encrypt cert for .ink apex+www + .id apex+www (root) |
-| `deploy/rayakala-landing.service` | systemd unit (`rayakala-landing` user, `:5001`) |
-| `deploy/nginx-rayakala-landing.conf` | nginx site: `:80` (+`:443` after TLS) → `127.0.0.1:5001` |
