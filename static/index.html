@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Pantura plans outdoor routes in Indonesia, Beruang has eight free money calculators, and Monthly Logs is a spending ledger for approved GitHub accounts.">
-    <meta name="theme-color" content="#1a3c34">
+    <meta name="theme-color" content="#ffd43b">
     <meta property="og:title" content="Rayakala: tools for money decisions and outdoor routes">
     <meta property="og:description" content="Pantura plans outdoor routes in Indonesia, Beruang has eight free money calculators, and Monthly Logs is a spending ledger for approved GitHub accounts.">
     <meta property="og:type" content="website">
@@ -15,9 +15,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://rayakala.id/og.png">
     <title>Rayakala: tools for money decisions and outdoor routes</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <!-- Browsers keep site.css for a year: raise v whenever it changes. -->
-    <link rel="stylesheet" href="/css/site.css?v=2">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <!-- Browsers keep site.css for a year: raise v whenever it changes. Same for favicon.svg. -->
+    <link rel="stylesheet" href="/css/site.css?v=3">
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -29,8 +29,9 @@
                 <span class="brand__suffix">/ id</span>
             </a>
             <nav class="site-nav" aria-label="Primary">
+                <a href="#projects">Apps</a>
+                <a href="#open-source">Open source</a>
                 <a href="#about">About</a>
-                <a href="#projects">Tools</a>
                 <a href="#now">Now</a>
                 <a href="#contact">Contact</a>
             </nav>
@@ -39,6 +40,7 @@
     </header>
 
     <main id="main">
+        <div class="hero-band">
         <section class="hero wrap" id="top">
             <p class="pill"><span class="pill__dot" aria-hidden="true">●</span> monthly ledger + 8 free calculators + route planner</p>
             <h1>Tools for money decisions and outdoor routes.</h1>
@@ -48,6 +50,92 @@
                 <a class="btn" href="https://hitung.rayakala.id" rel="noopener">Explore Beruang calculators →</a>
                 <a class="btn btn--ghost" href="https://pantura.rayakala.ink" rel="noopener">Plan a route in Pantura →</a>
                 <a class="btn btn--ghost" href="https://kas.rayakala.id" rel="noopener">Sign in to Monthly Logs →</a>
+            </div>
+        </section>
+        </div>
+
+        <section class="wrap section" id="projects">
+            <p class="smallcaps">Online apps</p>
+            <h2>Ready to use in your browser.</h2>
+            <p>Nothing to install. Beruang and Pantura are open to everyone; Monthly Logs and Rinci have limited access.</p>
+            <div class="cards">
+                <article class="card card--coral">
+                    <p class="card__eyebrow">Eight free calculators</p>
+                    <h3>Beruang</h3>
+                    <p class="card__live"><span>Open to everyone</span> hitung.rayakala.id</p>
+                    <ul class="tool-list" aria-label="The eight Beruang calculators">
+                        <li>Mutual-fund returns (XIRR)</li>
+                        <li>Stocks (IDX quotes)</li>
+                        <li>Term deposits</li>
+                        <li>EV vs. petrol costs</li>
+                        <li>Rent vs. buy</li>
+                        <li>Flat-rate loans</li>
+                        <li>Debt payoff</li>
+                        <li>Retirement planning</li>
+                    </ul>
+                    <p class="card__meta">No account required. Portfolio notes are saved in your browser; calculation inputs are sent to the server when you calculate. IDX quotes may be delayed.</p>
+                    <p class="card__action"><a class="btn btn--small" href="https://hitung.rayakala.id" rel="noopener">Explore all 8 calculators →</a></p>
+                </article>
+                <article class="card card--sky">
+                    <p class="card__eyebrow">Outdoor route planner</p>
+                    <h3>Pantura</h3>
+                    <p class="card__live"><span>Open to everyone</span> pantura.rayakala.ink</p>
+                    <p>Plan cycling, motorcycle, walking, hiking and trail running routes anywhere in Indonesia, then export them as GPX for your GPS device or navigation app.</p>
+                    <p class="card__meta">No account needed to plan and export. Saving routes and sending them to a Garmin Forerunner 165 need an account, by invitation for now.</p>
+                    <p class="card__action"><a class="btn btn--small" href="https://pantura.rayakala.ink" rel="noopener">Plan a route →</a></p>
+                </article>
+                <article class="card card--mint">
+                    <p class="card__eyebrow">Monthly spending ledger</p>
+                    <h3>Monthly Logs</h3>
+                    <p class="card__live"><span>Approved accounts</span> kas.rayakala.id</p>
+                    <p>Track actual spending by category in Bulanan (monthly), then review the 12-month picture in Tahunan (annual).</p>
+                    <p class="card__meta">GitHub sign-in · Approved accounts only · Your numbers are stored in your own database.</p>
+                    <p class="card__action"><a class="btn btn--small" href="https://kas.rayakala.id" rel="noopener">Sign in to Monthly Logs →</a></p>
+                </article>
+                <article class="card card--pink">
+                    <p class="card__eyebrow">Personal and shared expenses</p>
+                    <h3>Rinci</h3>
+                    <p class="card__live"><span>Invite only</span> rinci.rayakala.id</p>
+                    <p>Track your own spending, budgets and receipts, or share expenses with a group, trip or household.</p>
+                    <p class="card__meta">New accounts need an invitation. Receipt photos are sent to the server to be read.</p>
+                    <p class="card__action"><a class="btn btn--small" href="https://rinci.rayakala.id" rel="noopener">Open Rinci →</a></p>
+                </article>
+            </div>
+        </section>
+
+        <section class="wrap section" id="open-source">
+            <p class="smallcaps">Open source</p>
+            <h2>Code you can read, run and reuse.</h2>
+            <p>Recent projects with public code and an open-source license.</p>
+            <div class="cards">
+                <article class="card repo">
+                    <p class="card__eyebrow">Deployment platform</p>
+                    <h3>turaes</h3>
+                    <p>Deploy prebuilt binaries to your own server without Docker. It runs them with systemd, routes them by hostname, and shows CPU, memory and visitors on one dashboard.</p>
+                    <p class="repo__tags"><span>MIT</span><span>Rust</span></p>
+                    <p class="repo__links"><a href="https://github.com/maulanasly/turaes" rel="noopener">turaes on GitHub →</a></p>
+                </article>
+                <article class="card repo repo--pink">
+                    <p class="card__eyebrow">Telemetry library</p>
+                    <h3>tonggeret</h3>
+                    <p>Low-memory metrics for Rust services, with Prometheus output, optional on-disk history in Parquet, and middleware for Axum and Actix-web.</p>
+                    <p class="repo__tags"><span>MIT</span><span>Rust</span></p>
+                    <p class="repo__links"><a href="https://github.com/maulanasly/tonggeret" rel="noopener">tonggeret on GitHub →</a> <a href="https://docs.rs/tonggeret" rel="noopener">Read the docs →</a></p>
+                </article>
+                <article class="card repo repo--sky">
+                    <p class="card__eyebrow">Money tracker app</p>
+                    <h3>uangku</h3>
+                    <p>An offline-first expense tracker with category budgets, receipt scanning and shopping lists. This is an older version of an app now developed privately; pull requests are not accepted.</p>
+                    <p class="repo__tags"><span>AGPL-3.0</span><span>Flutter</span><span>Rust</span></p>
+                    <p class="repo__links"><a href="https://github.com/maulanasly/uangku" rel="noopener">uangku on GitHub →</a></p>
+                </article>
+                <article class="card repo repo--sun">
+                    <p class="card__eyebrow">This website</p>
+                    <h3>rayakala-landing</h3>
+                    <p>The page you are reading: one small Rust binary serving plain HTML, CSS and JavaScript, with no build step for the frontend.</p>
+                    <p class="repo__tags"><span>MIT</span><span>Rust</span></p>
+                    <p class="repo__links"><a href="https://github.com/maulanasly/rayakala-landing" rel="noopener">rayakala-landing on GitHub →</a></p>
+                </article>
             </div>
         </section>
 
@@ -64,48 +152,11 @@
             </ul>
         </section>
 
-        <section class="wrap section" id="projects">
-            <p class="smallcaps">Tools</p>
-            <h2>Choose a tool for what you need.</h2>
-            <div class="cards">
-                <article class="card">
-                    <p class="card__eyebrow">Monthly spending ledger</p>
-                    <h3>Monthly Logs</h3>
-                    <p>Track actual spending by category in Bulanan (monthly), then review the 12-month picture in Tahunan (annual).</p>
-                    <p class="card__meta">GitHub sign-in · Approved accounts only · Your numbers are stored in your own database.</p>
-                    <p class="card__action"><a class="btn btn--small" href="https://kas.rayakala.id" rel="noopener">Sign in to Monthly Logs →</a></p>
-                </article>
-                <article class="card">
-                    <p class="card__eyebrow">Eight free calculators</p>
-                    <h3>Beruang</h3>
-                    <ul class="tool-list" aria-label="The eight Beruang calculators">
-                        <li>Mutual-fund returns (XIRR)</li>
-                        <li>Stocks (IDX quotes)</li>
-                        <li>Term deposits</li>
-                        <li>EV vs. petrol costs</li>
-                        <li>Rent vs. buy</li>
-                        <li>Flat-rate loans</li>
-                        <li>Debt payoff</li>
-                        <li>Retirement planning</li>
-                    </ul>
-                    <p class="card__meta">No account required. Portfolio notes are saved in your browser; calculation inputs are sent to the server when you calculate. IDX quotes may be delayed.</p>
-                    <p class="card__action"><a class="btn btn--small" href="https://hitung.rayakala.id" rel="noopener">Explore all 8 calculators →</a></p>
-                </article>
-                <article class="card card--wide">
-                    <p class="card__eyebrow">Outdoor route planner</p>
-                    <h3>Pantura</h3>
-                    <p>Plan cycling, motorcycle, walking, hiking and trail running routes anywhere in Indonesia, then export them as GPX for your GPS device or navigation app.</p>
-                    <p class="card__meta">No account needed to plan and export. Saving routes and sending them to a Garmin Forerunner 165 need an account, by invitation for now.</p>
-                    <p class="card__action"><a class="btn btn--small" href="https://pantura.rayakala.ink" rel="noopener">Plan a route →</a></p>
-                </article>
-            </div>
-        </section>
-
         <section class="wrap section" id="now">
             <p class="smallcaps">Now</p>
             <h2>What I&rsquo;m up to.</h2>
             <ul class="now-list">
-                <li><span>Building</span> — keeping Monthly Logs, Beruang and Pantura running for daily use. January 2027.</li>
+                <li><span>Building</span> — keeping Monthly Logs, Beruang, Pantura and Rinci running for daily use. January 2027.</li>
                 <li><span>Learning</span> — return math done right: XIRR vs time-weighted return, dividend-adjusted prices.</li>
             </ul>
             <p class="muted colophon">Colophon: this page is a single Axum binary (~2 MB) serving embedded HTML/CSS/vanilla JS. No tracker, no framework. Total transfer &lt; 50 KB.</p>
@@ -119,6 +170,7 @@
                 <li><a href="https://hitung.rayakala.id" rel="noopener">Beruang calculators →</a></li>
                 <li><a href="https://kas.rayakala.id" rel="noopener">Monthly Logs →</a></li>
                 <li><a href="https://pantura.rayakala.ink" rel="noopener">Pantura route planner →</a></li>
+                <li><a href="https://rinci.rayakala.id" rel="noopener">Rinci →</a></li>
                 <li><a href="mailto:support@rayakala.id">Email →</a></li>
             </ul>
         </section>
