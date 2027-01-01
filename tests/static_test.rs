@@ -39,7 +39,14 @@ async fn root_serves_html() {
     ] {
         assert!(html.contains(&format!("https://{tool}")), "missing {tool}");
     }
-    for repo in ["turaes", "tonggeret", "uangku", "rayakala-landing"] {
+    for repo in [
+        "turaes",
+        "tonggeret",
+        "beruang",
+        "tonggeret-dashboard",
+        "uangku",
+        "rayakala-landing",
+    ] {
         let link = format!("href=\"https://github.com/maulanasly/{repo}\"");
         assert!(html.contains(&link), "missing {repo}");
     }
