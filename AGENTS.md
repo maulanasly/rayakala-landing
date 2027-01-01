@@ -39,7 +39,7 @@ CD (`.github/workflows/deploy.yml`): test + build on ubuntu-24.04, upload to `bu
 
 ## Conventions for agents
 
-1. **Copy:** edit only `static/index.html`. Contact `support@rayakala.id`. Live tools: `https://kas.rayakala.id/` (legacy `https://money.rayakala.ink/`), `https://hitung.rayakala.id/`, `https://pantura.rayakala.ink/`, `https://rinci.rayakala.id/` (invite only). Raise `?v=` on the `site.css` link when that file changes: browsers keep it for a year. Canonical URL `https://rayakala.id/` for `og:url`, `og:image`, sitemap, footer.
+1. **Copy:** edit only `static/index.html`. Contact `support@rayakala.id`. Live tools: `https://kas.rayakala.id/` (legacy `https://money.rayakala.ink/`), `https://hitung.rayakala.id/`, `https://gopantura.id/` (not the sandbox, `pantura.rayakala.ink`), `https://rinci.rayakala.id/` (invite only). Raise `?v=` on the `site.css` link when that file changes: browsers keep it for a year. Canonical URL `https://rayakala.id/` for `og:url`, `og:image`, sitemap, footer.
 2. **Routes:** add in `src/routes/` + register in `create_router()` (`src/routes/mod.rs`). Keep `/health` exact JSON shape. CORS is `Any/Any/Any` — don't tighten without reason.
 3. **Static serving (`static_handler.rs`):**
    - `/` → `index.html` with `text/html; charset=utf-8`, `cache-control: no-cache`.
