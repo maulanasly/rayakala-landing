@@ -28,7 +28,8 @@ docs/         DEPLOY.md
 
 All page copy lives in `static/index.html`. Contact email is
 `support@rayakala.id`; live tools are `https://kas.rayakala.id/`,
-`https://hitung.rayakala.id/` and `https://pantura.rayakala.ink/`.
+`https://hitung.rayakala.id/`, `https://pantura.rayakala.ink/` and
+`https://rinci.rayakala.id/` (invite only).
 
 ## Development
 

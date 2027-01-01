@@ -35,8 +35,13 @@ async fn root_serves_html() {
         "kas.rayakala.id",
         "hitung.rayakala.id",
         "pantura.rayakala.ink",
+        "rinci.rayakala.id",
     ] {
         assert!(html.contains(&format!("https://{tool}")), "missing {tool}");
+    }
+    for repo in ["turaes", "tonggeret", "uangku", "rayakala-landing"] {
+        let link = format!("href=\"https://github.com/maulanasly/{repo}\"");
+        assert!(html.contains(&link), "missing {repo}");
     }
 }
 

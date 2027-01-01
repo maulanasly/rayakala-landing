@@ -39,7 +39,7 @@ CD (`.github/workflows/deploy.yml`): test + build on ubuntu-24.04, upload to `bu
 
 ## Conventions for agents
 
-1. **Copy:** edit only `static/index.html`. Contact `support@rayakala.id`. Live tools: `https://kas.rayakala.id/` (legacy `https://money.rayakala.ink/`), `https://hitung.rayakala.id/`, `https://pantura.rayakala.ink/`. Raise `?v=` on the `site.css` link when that file changes: browsers keep it for a year. Canonical URL `https://rayakala.id/` for `og:url`, `og:image`, sitemap, footer.
+1. **Copy:** edit only `static/index.html`. Contact `support@rayakala.id`. Live tools: `https://kas.rayakala.id/` (legacy `https://money.rayakala.ink/`), `https://hitung.rayakala.id/`, `https://pantura.rayakala.ink/`, `https://rinci.rayakala.id/` (invite only). Raise `?v=` on the `site.css` link when that file changes: browsers keep it for a year. Canonical URL `https://rayakala.id/` for `og:url`, `og:image`, sitemap, footer.
 2. **Routes:** add in `src/routes/` + register in `create_router()` (`src/routes/mod.rs`). Keep `/health` exact JSON shape. CORS is `Any/Any/Any` — don't tighten without reason.
 3. **Static serving (`static_handler.rs`):**
    - `/` → `index.html` with `text/html; charset=utf-8`, `cache-control: no-cache`.
@@ -51,3 +51,10 @@ CD (`.github/workflows/deploy.yml`): test + build on ubuntu-24.04, upload to `bu
 6. **Formatting/lints:** `cargo fmt` clean, `clippy -D warnings` clean.
 7. **Port:** `PORT`, default `5001`. turaes sets `5002`; changing that means `deploy/*`, `docs/DEPLOY.md` and nginx on the server.
 8. **Deploy:** never commit secrets/keys. See `docs/DEPLOY.md` for turaes, nginx, TLS (4 hosts: `rayakala.ink, www.rayakala.ink, rayakala.id, www.rayakala.id`) and rollback.
+
+## Local machine safety (MANDATORY)
+
+- **Never run a container with `--privileged` and systemd or `/sbin/init`** on
+  the developer's desktop. It gets the host's real devices, including `tty1`,
+  and ends the desktop session (happened 2026-12-31).
+- Test systemd units and server setup scripts in a VM (KVM/libvirt) instead.
