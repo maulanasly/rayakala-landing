@@ -51,3 +51,10 @@ CD (`.github/workflows/deploy.yml`): test + build on ubuntu-24.04, upload to `bu
 6. **Formatting/lints:** `cargo fmt` clean, `clippy -D warnings` clean.
 7. **Port:** `PORT`, default `5001`. turaes sets `5002`; changing that means `deploy/*`, `docs/DEPLOY.md` and nginx on the server.
 8. **Deploy:** never commit secrets/keys. See `docs/DEPLOY.md` for turaes, nginx, TLS (4 hosts: `rayakala.ink, www.rayakala.ink, rayakala.id, www.rayakala.id`) and rollback.
+
+## Local machine safety (MANDATORY)
+
+- **Never run a container with `--privileged` and systemd or `/sbin/init`** on
+  the developer's desktop. It gets the host's real devices, including `tty1`,
+  and ends the desktop session (happened 2026-12-31).
+- Test systemd units and server setup scripts in a VM (KVM/libvirt) instead.
