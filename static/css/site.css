@@ -126,6 +126,7 @@ section[id]{scroll-margin-top:6rem}
 /* Open-source cards: white, with a thin outline and coloured tags */
 .repo{--tag:var(--sage-soft);border:1px solid var(--hairline)}
 .repo--rose{--tag:var(--rose-soft)}
+.repo--apricot{--tag:var(--apricot-soft)}
 .repo--sky{--tag:var(--sky-soft)}
 .repo--butter{--tag:var(--butter-soft)}
 .repo .repo__tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 12px;font-size:12.5px;font-weight:600}
