@@ -34,7 +34,7 @@ async fn root_serves_html() {
     for tool in [
         "kas.rayakala.id",
         "hitung.rayakala.id",
-        "pantura.rayakala.ink",
+        "gopantura.id",
         "rinci.rayakala.id",
     ] {
         assert!(html.contains(&format!("https://{tool}")), "missing {tool}");
